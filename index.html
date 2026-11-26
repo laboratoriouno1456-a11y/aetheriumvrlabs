@@ -3,8 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aetherium VR Labs | Innovación & Experiencias Inmersivas</title>
-    <link rel="icon" type="image/png" href="Aetherium.png">
+    <title data-i18n="page.title">Aetherium VR Labs | Innovación &amp; Experiencias Inmersivas</title>
+    <meta name="description" content="Creamos experiencias inmersivas, metaversos y simuladores interactivos con realidad virtual e inteligencia artificial. Conoce Aetherium VR Labs.">
+    <link rel="canonical" href="https://laboratoriouno1456-a11y.github.io/aetheriumvrlabs/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:url" content="https://laboratoriouno1456-a11y.github.io/aetheriumvrlabs/">
+    <meta property="og:title" content="Aetherium VR Labs | Innovación &amp; Experiencias Inmersivas">
+    <meta property="og:description" content="Creamos experiencias inmersivas, metaversos y simuladores interactivos con realidad virtual e inteligencia artificial.">
+    <meta property="og:image" content="https://laboratoriouno1456-a11y.github.io/aetheriumvrlabs/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aetherium VR Labs: experiencias virtuales inmersivas">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aetherium VR Labs | Innovación &amp; Experiencias Inmersivas">
+    <meta name="twitter:description" content="Creamos experiencias inmersivas, metaversos y simuladores interactivos con realidad virtual e inteligencia artificial.">
+    <meta name="twitter:image" content="https://laboratoriouno1456-a11y.github.io/aetheriumvrlabs/social-preview.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="stylesheet" href="src/css/styles.css">
     
     <script type="importmap">
@@ -18,22 +34,49 @@
 <body>
 
     <!-- Banner de Cookies Esenciales -->
-    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de privacidad y cookies">
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Aviso de privacidad y cookies" data-i18n-aria-label="cookie.label">
         <p>
-            🔒 En <strong>Aetherium VR Labs</strong> respetamos su privacidad. Este sitio utiliza únicamente cookies técnicas esenciales para el funcionamiento del entorno 3D. No rastreamos ni almacenamos información personal en su dispositivo.
+            <span data-i18n="cookie.lead">🔒 En</span> <strong>Aetherium VR Labs</strong>
+            <span data-i18n="cookie.message">respetamos su privacidad. Este sitio utiliza únicamente cookies técnicas esenciales para el funcionamiento del entorno 3D. No rastreamos ni almacenamos información personal en su dispositivo.</span>
         </p>
-        <button id="btn-accept-cookies" class="btn-cookie">Entendido y Aceptar</button>
+        <button id="btn-accept-cookies" class="btn-cookie" data-i18n="cookie.accept">Entendido y Aceptar</button>
     </div>
 
     <!-- Widget de Accesibilidad Flotante -->
     <div class="accessibility-widget">
-        <button id="accessibility-toggle" class="accessibility-toggle" aria-label="Abrir menú de accesibilidad" title="Accesibilidad">♿</button>
-        <div id="accessibility-menu" class="accessibility-menu" role="region" aria-label="Opciones de Accesibilidad">
-            <button id="btn-contrast">👁️ Alto Contraste</button>
-            <button id="btn-text-inc">A+ Agrandar Texto</button>
-            <button id="btn-text-dec">A- Reducir Texto</button>
-            <button id="btn-motion">⏸️ Pausar Animación</button>
-        </div>
+        <button id="accessibility-toggle" class="accessibility-toggle" aria-label="Abrir menú de accesibilidad" data-i18n-aria-label="access.toggle" title="Accesibilidad" data-i18n-title="access.title" aria-expanded="false" aria-controls="accessibility-menu">♿</button>
+        <section id="accessibility-menu" class="accessibility-menu" role="region" aria-labelledby="accessibility-title" hidden>
+            <div class="accessibility-heading">
+                <h2 id="accessibility-title" data-i18n="access.title">Accesibilidad</h2>
+                <button id="accessibility-close" class="accessibility-close" type="button" aria-label="Cerrar menú de accesibilidad" data-i18n-aria-label="access.close" data-i18n-title="access.close">×</button>
+            </div>
+            <div class="accessibility-language" role="group" aria-label="Idioma de la página" data-i18n-aria-label="access.language">
+                <span data-i18n="access.language">Idioma</span>
+                <div>
+                    <button type="button" data-language="es" aria-pressed="true" data-i18n="access.spanish">Español</button>
+                    <button type="button" data-language="en" aria-pressed="false" data-i18n="access.english">English</button>
+                </div>
+            </div>
+            <div class="accessibility-size" role="group" aria-labelledby="accessibility-size-label">
+                <span id="accessibility-size-label" data-i18n="access.textSize">Tamaño del texto</span>
+                <div class="accessibility-size-controls">
+                    <button id="btn-text-dec" type="button" aria-label="Reducir tamaño del texto" data-i18n-aria-label="access.decrease">A−</button>
+                    <output id="accessibility-scale" aria-live="polite">100%</output>
+                    <button id="btn-text-inc" type="button" aria-label="Aumentar tamaño del texto" data-i18n-aria-label="access.increase">A+</button>
+                </div>
+                <button id="btn-text-reset" type="button" data-i18n="access.resetSize">Restablecer tamaño</button>
+            </div>
+            <button id="btn-contrast" type="button" aria-pressed="false" data-i18n="access.contrast">Aumentar contraste</button>
+            <div class="accessibility-reader" role="group" aria-label="Lectura en voz alta" data-i18n-aria-label="access.reader">
+                <button id="btn-hover-read" type="button" aria-pressed="false" data-i18n="access.hoverRead">Leer al pasar el cursor</button>
+                <div class="accessibility-reader-actions">
+                    <button id="btn-read-page" type="button" data-i18n="access.readPage">Leer página</button>
+                    <button id="btn-stop-reading" type="button" disabled data-i18n="access.stopReading">Detener voz actual</button>
+                </div>
+            </div>
+            <button id="btn-motion" type="button" aria-pressed="false">⏸️ Pausar Animación</button>
+            <p id="accessibility-status" class="accessibility-status" role="status" aria-live="polite"></p>
+        </section>
     </div>
 
     <!-- Contenedor WebGL para el Fondo 3D -->
@@ -41,18 +84,19 @@
 
     <!-- Header / Navegación -->
     <header>
-        <a href="#inicio" class="logo-container" aria-label="Inicio Aetherium VR Labs">
+        <a href="#inicio" class="logo-container" aria-label="Inicio Aetherium VR Labs" data-i18n-aria-label="logo.label">
             <img src="Aetherium.png" alt="Aetherium VR Labs Logo">
             <span>AETHERIUM VR LABS</span>
         </a>
-        <nav aria-label="Navegación principal">
+        <nav aria-label="Navegación principal" data-i18n-aria-label="nav.label">
             <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#logros">Reconocimientos</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="#cotizar">Cotizar</a></li>
-                <li><a href="#equipo">Equipo</a></li>
+                <li><a href="#inicio" data-i18n="nav.home">Inicio</a></li>
+                <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
+                <li><a href="#logros" data-i18n="nav.achievements">Reconocimientos</a></li>
+                <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+                <li><a href="#cotizar" data-i18n="nav.quote">Cotizar</a></li>
+                <li><a href="#equipo" data-i18n="nav.team">Equipo</a></li>
+                <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
             </ul>
         </nav>
     </header>
@@ -61,56 +105,54 @@
     <main>
         <section id="inicio" class="hero">
             <div class="hero-content">
-                <span class="badge-hero">Pioneros en Tecno-Inmersión</span>
-                <h1>Innovación sin límites, experiencias más allá de la realidad.</h1>
-                <p>Desarrollamos ecosistemas virtuales, simuladores interactivos e inteligencia artificial inmersiva de alto impacto empresarial.</p>
+                <span class="badge-hero" data-i18n="hero.badge">Pioneros en Tecno-Inmersión</span>
+                <h1 data-i18n="hero.title">Innovación sin límites, experiencias más allá de la realidad.</h1>
+                <p data-i18n="hero.description">Desarrollamos ecosistemas virtuales, simuladores interactivos e inteligencia artificial inmersiva de alto impacto empresarial.</p>
                 <div class="hero-actions">
-                    <a href="#cotizar" class="btn-primary">Solicitar Cotización</a>
-                    <a href="#proyectos" class="btn-secondary">Explorar Portafolio</a>
+                    <a href="#cotizar" class="btn-primary" data-i18n="hero.quote">Solicitar Cotización</a>
+                    <a href="#proyectos" class="btn-secondary" data-i18n="hero.explore">Explorar Portafolio</a>
                 </div>
             </div>
             <!-- Tarjeta con imagen sin fondo y eslogan oficial -->
             <div class="hero-brand-card" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;">
                 <img src="aetherium_sinfondo.png" alt="Identidad Corporativa Aetherium VR Labs" class="brand-image">
-                <p style="font-size: 0.95rem; font-style: italic; color: var(--accent-cyan); font-weight: 600; max-width: 280px; text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);">
+                <p data-i18n="hero.tagline" style="font-size: 0.95rem; font-style: italic; color: var(--accent-cyan); font-weight: 600; max-width: 280px; text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);">
                     “Innovación sin límites, experiencias más allá de la realidad.”
                 </p>
             </div>
         </section>
 
         <section id="nosotros">
-            <h2 class="section-title">Quiénes Somos</h2>
+            <h2 class="section-title" data-i18n="about.title">Quiénes Somos</h2>
             <div class="glass-card">
                 <p>
-                    <strong>Aetherium VR Labs</strong> es un laboratorio de desarrollo de software especializado en crear soluciones tecnológicas avanzadas, metaversos accesibles y experiencias de realidad virtual de nivel corporativo. Transformamos visiones complejas en arquitecturas digitales interactivas, seguras y escalables.
+                    <strong>Aetherium VR Labs</strong> <span data-i18n="about.description">es un laboratorio de desarrollo de software especializado en crear soluciones tecnológicas avanzadas, metaversos accesibles y experiencias de realidad virtual de nivel corporativo. Transformamos visiones complejas en arquitecturas digitales interactivas, seguras y escalables.</span>
                 </p>
             </div>
         </section>
 
         <section id="logros">
-            <h2 class="section-title">Reconocimiento INNOVAÉTICA 2026 🏆</h2>
+            <h2 class="section-title" data-i18n="achievement.title">Reconocimiento INNOVAÉTICA 2026 🏆</h2>
             <div class="glass-card achievement-card">
-                <div class="achievement-badge">Galardón a la Innovación Regional</div>
-                <h3>Plataforma Santander Turismo Accesible</h3>
+                <div class="achievement-badge" data-i18n="achievement.badge">Galardón a la Innovación Regional</div>
+                <h3 data-i18n="achievement.project">Plataforma Santander Turismo Accesible</h3>
                 <p>
-                    En el evento <strong>INNOVAÉTICA 2026</strong>, el <strong>SENA Regional Santander</strong> y los aprendices del <strong>Centro de Servicios Empresariales y Turísticos (CSET)</strong> recibieron un destacado reconocimiento por el desarrollo de la <em>Plataforma Santander Turismo Accesible</em>.
+                    <span data-i18n="achievement.paragraphLead">En el evento</span> <strong>INNOVAÉTICA 2026</strong>, <span data-i18n="achievement.paragraphPart1">el</span> <strong data-i18n="achievement.sena">SENA Regional Santander</strong> <span data-i18n="achievement.paragraphPart2">y los aprendices del</span> <strong data-i18n="achievement.cset">Centro de Servicios Empresariales y Turísticos (CSET)</strong> <span data-i18n="achievement.paragraphPart3">recibieron un destacado reconocimiento por el desarrollo de la</span> <em data-i18n="achievement.project">Plataforma Santander Turismo Accesible</em>.
                 </p>
-                <p>
-                    Esta iniciativa pionera integra inteligencia artificial, metaversos inclusivos y experiencias inmersivas 3D orientadas a facilitar el acceso universal a la riqueza turística y cultural de la región.
-                </p>
+                <p data-i18n="achievement.description">Esta iniciativa pionera integra inteligencia artificial, metaversos inclusivos y experiencias inmersivas 3D orientadas a facilitar el acceso universal a la riqueza turística y cultural de la región.</p>
             </div>
         </section>
 
         <section id="proyectos">
-            <h2 class="section-title">Soluciones y Ecosistemas Creados</h2>
+            <h2 class="section-title" data-i18n="projects.title">Soluciones y Ecosistemas Creados</h2>
             <div class="grid-container" id="projects-grid"></div>
         </section>
 
         <!-- Sección de Cotización de Proyectos -->
         <section id="cotizar">
-            <h2 class="section-title">Cotizar Proyecto o Solución 📑</h2>
+            <h2 class="section-title" data-i18n="quote.title">Cotizar Proyecto o Solución 📑</h2>
             <div class="glass-card quote-container">
-                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                <p data-i18n="quote.description" style="margin-bottom: 1.5rem; color: var(--text-muted);">
                     Solicite una propuesta técnico-comercial personalizada para sus requerimientos en Realidad Virtual, Metaversos o Desarrollo Web 3D.
                 </p>
 
@@ -118,73 +160,117 @@
                 <form id="quote-form" class="quote-form">
                     <div class="form-group-row">
                         <div class="form-group">
-                            <label for="fullName">Nombre Completo / Empresa *</label>
-                            <input type="text" id="fullName" name="Nombre" placeholder="Ej. Juan Pérez" required autocomplete="off">
+                            <label for="fullName" data-i18n="form.name">Nombre Completo / Empresa *</label>
+                            <input type="text" id="fullName" name="Nombre" placeholder="Ej. Juan Pérez" data-i18n-placeholder="form.namePlaceholder" required autocomplete="off">
                         </div>
                         <div class="form-group">
-                            <label for="email">Correo Electrónico *</label>
-                            <input type="email" id="email" name="Email" placeholder="ejemplo@dominio.com" required autocomplete="off">
+                            <label for="email" data-i18n="form.email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="Email" placeholder="ejemplo@dominio.com" data-i18n-placeholder="form.emailPlaceholder" required autocomplete="off">
                         </div>
                     </div>
 
                     <div class="form-group-row">
                         <div class="form-group">
-                            <label for="phone">Teléfono de Contacto</label>
-                            <input type="tel" id="phone" name="Telefono" placeholder="+57 300 000 0000" autocomplete="off">
+                            <label for="phone" data-i18n="form.phone">Teléfono de Contacto</label>
+                            <input type="tel" id="phone" name="Telefono" placeholder="+57 300 000 0000" data-i18n-placeholder="form.phonePlaceholder" autocomplete="off">
                         </div>
                         <div class="form-group">
-                            <label for="serviceType">Tipo de Solución Requerida *</label>
+                            <label for="serviceType" data-i18n="form.service">Tipo de Solución Requerida *</label>
                             <select id="serviceType" name="Tipo_Servicio" required>
-                                <option value="" disabled selected>Seleccione una opción...</option>
-                                <option value="Metaverso / Entorno VR 3D">Metaverso / Entorno VR 3D</option>
-                                <option value="Simulador Interactivos">Simulador Interactivo</option>
-                                <option value="Plataforma Web Empresarial">Plataforma Web Empresarial</option>
-                                <option value="Consultoría Inmersiva">Consultoría Inmersiva</option>
+                                <option value="" disabled selected data-i18n="form.selectOption">Seleccione una opción...</option>
+                                <option value="Metaverso / Entorno VR 3D" data-i18n="form.optionMetaverse">Metaverso / Entorno VR 3D</option>
+                                <option value="Simulador Interactivos" data-i18n="form.optionSimulator">Simulador Interactivo</option>
+                                <option value="Plataforma Web Empresarial" data-i18n="form.optionWeb">Plataforma Web Empresarial</option>
+                                <option value="Consultoría Inmersiva" data-i18n="form.optionConsulting">Consultoría Inmersiva</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="message">Detalles del Proyecto y Alcance *</label>
-                        <textarea id="message" name="Mensaje" rows="4" placeholder="Describa brevemente el objetivo, público objetivo o requerimientos específicos..." required></textarea>
+                        <label for="message" data-i18n="form.message">Detalles del Proyecto y Alcance *</label>
+                        <textarea id="message" name="Mensaje" rows="4" placeholder="Describa brevemente el objetivo, público objetivo o requerimientos específicos..." data-i18n-placeholder="form.messagePlaceholder" required></textarea>
                     </div>
 
                     <!-- Cláusula Hábeas Data (Ley 1581 de 2012) -->
                     <div class="form-checkbox-group">
                         <input type="checkbox" id="habeasData" name="Autorizacion_Habees_Data" required>
                         <label for="habeasData">
-                            Acepto el <a href="#" id="open-policy">Tratamiento de mis Datos Personales</a> conforme a la Ley 1581 de 2012 (Hábeas Data) para el envío de la cotización requerida. *
+                            <span data-i18n="form.consentLead">Acepto el</span> <a href="#" id="open-policy" data-i18n="form.policyLink">Tratamiento de mis Datos Personales</a> <span data-i18n="form.consentTail">conforme a la Ley 1581 de 2012 (Hábeas Data) para el envío de la cotización requerida. *</span>
                         </label>
                     </div>
 
-                    <button type="submit" class="btn-primary btn-submit">Enviar Solicitud de Cotización 🚀</button>
+                    <button type="submit" class="btn-primary btn-submit" data-i18n="form.submit">Enviar Solicitud de Cotización 🚀</button>
                     <div id="form-status" class="form-status" aria-live="polite"></div>
                 </form>
             </div>
         </section>
 
         <section id="equipo">
-            <h2 class="section-title">Líderes y Cofundadores</h2>
+            <h2 class="section-title" data-i18n="team.title">Líderes y Cofundadores</h2>
             <div class="grid-container" id="team-grid"></div>
+        </section>
+
+        <section id="opiniones">
+            <h2 class="section-title" data-i18n="testimonials.title">Lo que dicen quienes nos acompañan</h2>
+            <div class="grid-container testimonials-grid">
+                <article class="glass-card testimonial-card">
+                    <blockquote data-i18n="testimonials.carlos.quote">“He acompañado a Aetherium VR Labs durante el desarrollo de sus proyectos. Me alegra ver su interés por la innovación y las experiencias inmersivas.”</blockquote>
+                    <div class="testimonial-attribution">
+                        <h3 data-i18n="testimonials.carlos.name">Carlos Chaparro</h3>
+                        <p data-i18n="testimonials.carlos.role">Instructor líder</p>
+                    </div>
+                </article>
+                <article class="glass-card testimonial-card">
+                    <blockquote data-i18n="testimonials.claudia.quote">“La propuesta de Supermarket Sena Tycoon me gustó mucho y me entusiasma ver cómo sigue creciendo el proyecto.”</blockquote>
+                    <div class="testimonial-attribution">
+                        <h3 data-i18n="testimonials.claudia.name">Claudia</h3>
+                        <p data-i18n="testimonials.claudia.role">Instructora de mercadeo</p>
+                    </div>
+                    <span class="project-status" data-i18n="testimonials.projectStatus">Supermarket Sena Tycoon · En desarrollo</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2 class="section-title" data-i18n="contact.title">Conversemos sobre tu proyecto</h2>
+            <p class="contact-intro" data-i18n="contact.description">Escríbenos por tu canal preferido y conversemos sobre tu idea.</p>
+            <div class="grid-container contact-grid">
+                <article class="glass-card contact-card">
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/aetheriumvrlabs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @aetheriumvrlabs" data-i18n-aria-label="contact.instagramLabel">@aetheriumvrlabs</a>
+                </article>
+                <article class="glass-card contact-card">
+                    <h3 data-i18n="contact.emailTitle">Correo electrónico (Gmail)</h3>
+                    <a href="mailto:contactoaetherium@gmail.com">contactoaetherium@gmail.com</a>
+                </article>
+                <article class="glass-card contact-card">
+                    <h3 data-i18n="contact.whatsappOne">WhatsApp 1</h3>
+                    <a href="https://wa.me/573209543159" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +57 320 954 3159" data-i18n-aria-label="contact.whatsappOneLabel">+57 320 954 3159</a>
+                </article>
+                <article class="glass-card contact-card">
+                    <h3 data-i18n="contact.whatsappTwo">WhatsApp 2</h3>
+                    <a href="https://wa.me/573174613395" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +57 317 461 3395" data-i18n-aria-label="contact.whatsappTwoLabel">+57 317 461 3395</a>
+                </article>
+            </div>
         </section>
     </main>
 
     <!-- Modal Política de Tratamiento de Datos -->
     <div id="policy-modal" class="modal-overlay" aria-hidden="true">
         <div class="modal-content glass-card">
-            <h3>Política de Tratamiento de Datos Personales (Hábeas Data)</h3>
+            <h3 data-i18n="policy.title">Política de Tratamiento de Datos Personales (Hábeas Data)</h3>
             <p>
-                De conformidad con la <strong>Ley Estatutaria 1581 de 2012</strong> de Colombia y sus decretos reglamentarios, <strong>Aetherium VR Labs</strong> le informa que los datos suministrados a través de este formulario serán tratados exclusivamente con la finalidad de gestionar, evaluar y responder a su solicitud de cotización comercial.
+                <span data-i18n="policy.firstLead">De conformidad con la</span> <strong data-i18n="policy.law">Ley Estatutaria 1581 de 2012</strong> <span data-i18n="policy.firstMiddle">de Colombia y sus decretos reglamentarios,</span> <strong>Aetherium VR Labs</strong> <span data-i18n="policy.firstTail">le informa que los datos suministrados a través de este formulario serán tratados exclusivamente con la finalidad de gestionar, evaluar y responder a su solicitud de cotización comercial.</span>
             </p>
             <p>
-                Sus datos no serán compartidos, vendidos ni cedidos a terceros sin su consentimiento previo. Como titular, usted tiene derecho a conocer, actualizar, rectificar o solicitar la supresión de su información en cualquier momento mediante comunicación al correo <code>metaversossenacset@gmail.com</code>.
+                <span data-i18n="policy.secondLead">Sus datos no serán compartidos, vendidos ni cedidos a terceros sin su consentimiento previo. Como titular, usted tiene derecho a conocer, actualizar, rectificar o solicitar la supresión de su información en cualquier momento mediante comunicación al correo</span> <code>metaversossenacset@gmail.com</code>.
             </p>
-            <button id="close-policy" class="btn-primary" style="margin-top: 1rem;">Cerrar y Volver</button>
+            <button id="close-policy" class="btn-primary" style="margin-top: 1rem;" data-i18n="policy.close">Cerrar y Volver</button>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 Aetherium VR Labs. Todos los derechos reservados. Santander, Colombia.</p>
+        <p data-i18n="footer.copyright">&copy; 2026 Aetherium VR Labs. Todos los derechos reservados. Santander, Colombia.</p>
     </footer>
 
     <script type="module" src="src/js/app.js"></script>

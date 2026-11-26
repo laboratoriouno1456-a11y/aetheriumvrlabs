@@ -5,15 +5,22 @@ export class VRSceneManager {
         this.container = document.getElementById(containerId);
         this.scene = new THREE.Scene();
         this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        this.isPaused = false;
+        this.isMobile = window.matchMedia('(max-width: 850px)').matches;
+        this.renderer = new THREE.WebGLRenderer({
+            antialias: !this.isMobile,
+            alpha: true,
+            powerPreference: 'low-power'
+        });
+        this.isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.animationFrame = null;
+        this.lastFrameTime = 0;
 
         this.init();
     }
 
     init() {
+        this.updateRendererSize();
         this.renderer.setSize(window.innerWidth, window.innerHeight);
-        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.container.appendChild(this.renderer.domElement);
 
         this.camera.position.z = 7;
@@ -33,7 +40,7 @@ export class VRSceneManager {
 
     createSubtleMetaverse() {
         // Núcleo 3D refinado ubicado a la derecha para no obstruir texto
-        const geometry = new THREE.IcosahedronGeometry(1.6, 1);
+        const geometry = new THREE.IcosahedronGeometry(1.6, this.isMobile ? 0 : 1);
         const material = new THREE.MeshStandardMaterial({
             color: 0x00f0ff,
             wireframe: true,
@@ -46,7 +53,7 @@ export class VRSceneManager {
         this.scene.add(this.coreMesh);
 
         // Nube de estrellas/partículas flotantes
-        const count = 400;
+        const count = this.isMobile ? 180 : 400;
         const positions = new Float32Array(count * 3);
 
         for (let i = 0; i < count * 3; i++) {
@@ -57,7 +64,7 @@ export class VRSceneManager {
         partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
         const partMat = new THREE.PointsMaterial({
-            size: 0.025,
+            size: this.isMobile ? 0.03 : 0.025,
             color: 0x00f0ff,
             transparent: true,
             opacity: 0.6
@@ -69,20 +76,52 @@ export class VRSceneManager {
 
     addListeners() {
         window.addEventListener('resize', () => {
+            this.isMobile = window.matchMedia('(max-width: 850px)').matches;
             this.camera.aspect = window.innerWidth / window.innerHeight;
             this.camera.updateProjectionMatrix();
+            this.updateRendererSize();
             this.renderer.setSize(window.innerWidth, window.innerHeight);
+            this.renderer.render(this.scene, this.camera);
         });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (this.animationFrame !== null) cancelAnimationFrame(this.animationFrame);
+                this.animationFrame = null;
+            } else if (!this.isPaused) {
+                this.lastFrameTime = 0;
+                this.animate();
+            }
+        });
+    }
+
+    updateRendererSize() {
+        const maxPixelRatio = this.isMobile ? 1.25 : 1.75;
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
     }
 
     toggleAnimation() {
         this.isPaused = !this.isPaused;
+        if (this.isPaused) {
+            if (this.animationFrame !== null) cancelAnimationFrame(this.animationFrame);
+            this.animationFrame = null;
+            this.renderer.render(this.scene, this.camera);
+        } else {
+            this.lastFrameTime = 0;
+            this.animate();
+        }
     }
 
-    animate = () => {
-        requestAnimationFrame(this.animate);
+    animate = (time = performance.now()) => {
+        this.animationFrame = null;
 
-        if (!this.isPaused) {
+        if (this.isPaused || document.hidden) {
+            this.renderer.render(this.scene, this.camera);
+            return;
+        }
+
+        const frameInterval = this.isMobile ? 1000 / 30 : 1000 / 60;
+        if (time - this.lastFrameTime >= frameInterval) {
             if (this.coreMesh) {
                 this.coreMesh.rotation.x += 0.002;
                 this.coreMesh.rotation.y += 0.003;
@@ -90,8 +129,10 @@ export class VRSceneManager {
             if (this.particles) {
                 this.particles.rotation.y -= 0.0005;
             }
+            this.renderer.render(this.scene, this.camera);
+            this.lastFrameTime = time;
         }
 
-        this.renderer.render(this.scene, this.camera);
+        this.animationFrame = requestAnimationFrame(this.animate);
     }
 }

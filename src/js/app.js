@@ -1,17 +1,14 @@
 import { VRSceneManager } from './three/vrScene.js';
 import { renderContent } from './components/teamManager.js';
+import { initializeAccessibility, translate } from './accessibility.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 🛡️ SEGURIDAD: Prevenir almacenamiento persistente en el cliente
-    try {
-        window.localStorage.clear();
-        window.sessionStorage.clear();
-    } catch (e) {
-        console.warn("Storage restricted.");
-    }
-
     const vrScene = new VRSceneManager('webgl-container');
-    renderContent();
+    let currentLanguage = 'es';
+    initializeAccessibility(vrScene, (language) => {
+        currentLanguage = language;
+        renderContent(language);
+    });
 
     // Banner de Cookies Esenciales
     const cookieBanner = document.getElementById('cookie-banner');
@@ -38,60 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
         closePolicy.addEventListener('click', () => {
             policyModal.classList.remove('active');
             policyModal.setAttribute('aria-hidden', 'true');
-        });
-    }
-
-    // Toggle Menú Accesibilidad
-    const toggleBtn = document.getElementById('accessibility-toggle');
-    const menu = document.getElementById('accessibility-menu');
-
-    if (toggleBtn && menu) {
-        toggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            menu.classList.toggle('active');
-        });
-
-        document.addEventListener('click', () => {
-            menu.classList.remove('active');
-        });
-    }
-
-    // Controles Accesibilidad
-    const btnContrast = document.getElementById('btn-contrast');
-    const btnTextInc = document.getElementById('btn-text-inc');
-    const btnTextDec = document.getElementById('btn-text-dec');
-    const btnMotion = document.getElementById('btn-motion');
-
-    let currentScale = 1;
-
-    if (btnContrast) {
-        btnContrast.addEventListener('click', () => {
-            document.body.classList.toggle('high-contrast');
-        });
-    }
-
-    if (btnTextInc) {
-        btnTextInc.addEventListener('click', () => {
-            if (currentScale < 1.25) {
-                currentScale += 0.08;
-                document.documentElement.style.setProperty('--font-scale', `${currentScale}rem`);
-            }
-        });
-    }
-
-    if (btnTextDec) {
-        btnTextDec.addEventListener('click', () => {
-            if (currentScale > 0.85) {
-                currentScale -= 0.08;
-                document.documentElement.style.setProperty('--font-scale', `${currentScale}rem`);
-            }
-        });
-    }
-
-    if (btnMotion) {
-        btnMotion.addEventListener('click', () => {
-            vrScene.toggleAnimation();
-            btnMotion.textContent = vrScene.isPaused ? "▶️ Reanudar Animación" : "⏸️ Pausar Animación";
         });
     }
 
@@ -128,19 +71,19 @@ document.addEventListener('DOMContentLoaded', () => {
             // Validación 1: Seguridad contra Inyección SQL y XSS
             if (containsSQLorXSS(combinedText)) {
                 formStatus.style.color = '#ff4444';
-                formStatus.textContent = '❌ Error de seguridad: Se han detectado caracteres o patrones no permitidos (posible inyección de código).';
+                formStatus.textContent = translate('form.securityError', currentLanguage);
                 return;
             }
 
             // Validación 2: Filtro de Groserías (Español e Inglés)
             if (containsProfanity(combinedText)) {
                 formStatus.style.color = '#ff4444';
-                formStatus.textContent = '❌ Error de contenido: El formulario contiene lenguaje inapropiado o ofensivo.';
+                formStatus.textContent = translate('form.contentError', currentLanguage);
                 return;
             }
 
             formStatus.style.color = 'var(--accent-cyan)';
-            formStatus.textContent = 'Verificando seguridad y enviando cotización...';
+            formStatus.textContent = translate('form.sending', currentLanguage);
 
             const formData = new FormData(quoteForm);
 
@@ -161,14 +104,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (response.ok) {
                     formStatus.style.color = '#00ff88';
-                    formStatus.textContent = '¡Cotización enviada con éxito! Recibirás respuesta directa en metaversossenacset@gmail.com.';
+                    formStatus.textContent = translate('form.success', currentLanguage);
                     quoteForm.reset();
                 } else {
                     throw new Error('Error al procesar el envío.');
                 }
             } catch (error) {
                 formStatus.style.color = '#ff4444';
-                formStatus.textContent = '⚠️ Error en el envío seguro. Por favor, verifique su conexión e intente nuevamente.';
+                formStatus.textContent = translate('form.sendError', currentLanguage);
             }
         });
     }
