@@ -19,8 +19,8 @@ const translations = {
         'access.contrast': 'Aumentar contraste',
         'access.contrastOff': 'Desactivar alto contraste',
         'access.reader': 'Lectura en voz alta',
-        'access.hoverRead': 'Leer al pasar el cursor',
-        'access.hoverReadOff': 'Desactivar lectura al pasar el cursor',
+        'access.hoverRead': 'Leer al tocar o enfocar',
+        'access.hoverReadOff': 'Desactivar lectura al tocar o enfocar',
         'access.readPage': 'Leer página',
         'access.stopReading': 'Detener voz actual',
         'access.pause': '⏸️ Pausar animación',
@@ -33,7 +33,7 @@ const translations = {
         'status.readingStopped': 'Lectura detenida.',
         'status.noText': 'No se encontró texto para leer.',
         'status.speechUnavailable': 'La lectura en voz alta no está disponible en este navegador.',
-        'status.hoverPrompt': 'Pasa el cursor sobre un texto para escucharlo.',
+        'status.hoverPrompt': 'Toca o enfoca un elemento para escucharlo; también puedes pasar el cursor.',
         'status.animationPaused': 'Animación pausada.',
         'status.animationResumed': 'Animación reanudada.',
         'nav.label': 'Navegación principal',
@@ -138,8 +138,8 @@ const translations = {
         'access.contrast': 'Increase contrast',
         'access.contrastOff': 'Turn off high contrast',
         'access.reader': 'Read aloud',
-        'access.hoverRead': 'Read on hover',
-        'access.hoverReadOff': 'Turn off reading on hover',
+        'access.hoverRead': 'Read on touch or focus',
+        'access.hoverReadOff': 'Turn off reading on touch or focus',
         'access.readPage': 'Read page',
         'access.stopReading': 'Stop current speech',
         'access.pause': '⏸️ Pause animation',
@@ -152,7 +152,7 @@ const translations = {
         'status.readingStopped': 'Reading stopped.',
         'status.noText': 'No text was found to read.',
         'status.speechUnavailable': 'Read aloud is not available in this browser.',
-        'status.hoverPrompt': 'Hover over text to hear it.',
+        'status.hoverPrompt': 'Touch or focus an item to hear it; you can also hover over it.',
         'status.animationPaused': 'Animation paused.',
         'status.animationResumed': 'Animation resumed.',
         'nav.label': 'Main navigation',
@@ -322,6 +322,8 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
     let hoverReading = speechAvailable && readPreference(storageKeys.hoverRead, 'false') === 'true';
     let hoverTimer;
     let lastHoverText = '';
+    let lastInteractionText = '';
+    let lastInteractionTime = 0;
     let speechRequestId = 0;
     let statusMessageKey = '';
     let statusMessageValues = {};
@@ -374,7 +376,10 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
     function setMenuOpen(open, restoreFocus) {
         menu.hidden = !open;
         toggle.setAttribute('aria-expanded', String(open));
-        if (open) menu.focus();
+        if (open) {
+            menu.focus();
+            readInteractionTarget(menu, true);
+        }
         else if (restoreFocus) toggle.focus();
     }
 
@@ -388,8 +393,12 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
     }
 
     function getHoverText(target) {
-        if (!(target instanceof Element) || target.closest('[hidden], [inert], [aria-hidden="true"], .accessibility-widget')) return '';
+        if (!(target instanceof Element) || target.closest('[hidden], [inert], [aria-hidden="true"]')) return '';
         const readable = target.closest('h1, h2, h3, h4, h5, h6, p, li, a, button, label, td, th, blockquote, summary, figcaption, dt, dd, legend, [role="button"], [aria-label], input, select, textarea, img') || target;
+
+        if (readable.hasAttribute('aria-label')) {
+            return readable.getAttribute('aria-label').replace(/\s+/g, ' ').trim();
+        }
 
         if (readable.matches('input, select, textarea')) {
             return (readable.getAttribute('aria-label')
@@ -411,7 +420,11 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
         if (!content) return '';
         const copy = content.cloneNode(true);
         copy.querySelectorAll('[hidden], [aria-hidden="true"], [inert], script, style').forEach((element) => element.remove());
-        return String(copy.innerText || copy.textContent || '').replace(/\s+/g, ' ').trim();
+        const pageText = String(copy.innerText || copy.textContent || '').replace(/\s+/g, ' ').trim();
+        const menuText = menu.hidden
+            ? ''
+            : String(menu.innerText || menu.textContent || '').replace(/\s+/g, ' ').trim();
+        return [pageText, menuText].filter(Boolean).join(' ');
     }
 
     function speakText(text) {
@@ -445,6 +458,18 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
             setStatus(event.error === 'canceled' ? 'status.readingStopped' : 'status.speechUnavailable');
         };
         window.speechSynthesis.speak(utterance);
+    }
+
+    function readInteractionTarget(target, isFocus = false) {
+        if (!hoverReading || !speechAvailable) return;
+        if (!isFocus && target instanceof Element && target.closest('#accessibility-toggle, #btn-read-page, #btn-stop-reading')) return;
+        const text = getHoverText(target);
+        const now = Date.now();
+        if (!text || (text === lastInteractionText && now - lastInteractionTime < 700)) return;
+        lastInteractionText = text;
+        lastInteractionTime = now;
+        window.clearTimeout(hoverTimer);
+        speakText(text);
     }
 
     toggle.addEventListener('click', () => setMenuOpen(menu.hidden));
@@ -502,6 +527,14 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
     });
 
     stopButton.addEventListener('click', stopReading);
+
+    document.addEventListener('click', (event) => {
+        readInteractionTarget(event.target);
+    });
+
+    document.addEventListener('focusin', (event) => {
+        readInteractionTarget(event.target, true);
+    });
 
     document.addEventListener('pointerover', (event) => {
         if (!hoverReading || !speechAvailable) return;
