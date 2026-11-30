@@ -45,7 +45,7 @@
     <!-- Widget de Accesibilidad Flotante -->
     <div class="accessibility-widget">
         <button id="accessibility-toggle" class="accessibility-toggle" aria-label="Abrir menú de accesibilidad" data-i18n-aria-label="access.toggle" title="Accesibilidad" data-i18n-title="access.title" aria-expanded="false" aria-controls="accessibility-menu">♿</button>
-        <section id="accessibility-menu" class="accessibility-menu" role="region" aria-labelledby="accessibility-title" hidden>
+        <section id="accessibility-menu" class="accessibility-menu" role="region" aria-labelledby="accessibility-title" tabindex="-1" hidden>
             <div class="accessibility-heading">
                 <h2 id="accessibility-title" data-i18n="access.title">Accesibilidad</h2>
                 <button id="accessibility-close" class="accessibility-close" type="button" aria-label="Cerrar menú de accesibilidad" data-i18n-aria-label="access.close" data-i18n-title="access.close">×</button>
@@ -128,6 +128,17 @@
                 <p>
                     <strong>Aetherium VR Labs</strong> <span data-i18n="about.description">es un laboratorio de desarrollo de software especializado en crear soluciones tecnológicas avanzadas, metaversos accesibles y experiencias de realidad virtual de nivel corporativo. Transformamos visiones complejas en arquitecturas digitales interactivas, seguras y escalables.</span>
                 </p>
+            </div>
+        </section>
+
+        <section id="experiencia">
+            <h2 class="section-title" data-i18n="media.title">TourismEasy: metaverso turístico</h2>
+            <div class="glass-card media-card">
+                <p data-i18n="media.description">Conoce los avances del metaverso turístico TourismEasy, un proyecto de Aetherium VR Labs.</p>
+                <video class="showcase-video" controls playsinline preload="metadata" aria-label="Video de los avances del metaverso TourismEasy" data-i18n-aria-label="media.videoLabel">
+                    <source src="videos-fotos/VID-20261127-WA0031.mp4" type="video/mp4">
+                    <span data-i18n="media.videoFallback">Tu navegador no puede reproducir este video.</span>
+                </video>
             </div>
         </section>
 

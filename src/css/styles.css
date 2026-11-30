@@ -593,6 +593,19 @@ section {
     font-style: italic;
 }
 
+.media-card {
+    display: grid;
+    gap: 1rem;
+}
+
+.showcase-video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 8px;
+    background: #000;
+}
+
 .testimonial-attribution {
     display: flex;
     align-items: baseline;

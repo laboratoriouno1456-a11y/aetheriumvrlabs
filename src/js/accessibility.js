@@ -33,7 +33,7 @@ const translations = {
         'status.readingStopped': 'Lectura detenida.',
         'status.noText': 'No se encontró texto para leer.',
         'status.speechUnavailable': 'La lectura en voz alta no está disponible en este navegador.',
-        'status.hoverPrompt': 'Pasa el cursor o enfoca un texto para escucharlo.',
+        'status.hoverPrompt': 'Pasa el cursor sobre un texto para escucharlo.',
         'status.animationPaused': 'Animación pausada.',
         'status.animationResumed': 'Animación reanudada.',
         'nav.label': 'Navegación principal',
@@ -44,6 +44,10 @@ const translations = {
         'nav.quote': 'Cotizar',
         'nav.team': 'Equipo',
         'nav.contact': 'Contacto',
+        'media.title': 'TourismEasy: metaverso turístico',
+        'media.description': 'Conoce los avances del metaverso turístico TourismEasy, un proyecto de Aetherium VR Labs.',
+        'media.videoLabel': 'Video de los avances del metaverso TourismEasy',
+        'media.videoFallback': 'Tu navegador no puede reproducir este video.',
         'hero.badge': 'Pioneros en Tecno-Inmersión',
         'hero.title': 'Innovación sin límites, experiencias más allá de la realidad.',
         'hero.description': 'Desarrollamos ecosistemas virtuales, simuladores interactivos e inteligencia artificial inmersiva de alto impacto empresarial.',
@@ -148,7 +152,7 @@ const translations = {
         'status.readingStopped': 'Reading stopped.',
         'status.noText': 'No text was found to read.',
         'status.speechUnavailable': 'Read aloud is not available in this browser.',
-        'status.hoverPrompt': 'Hover over or focus text to hear it.',
+        'status.hoverPrompt': 'Hover over text to hear it.',
         'status.animationPaused': 'Animation paused.',
         'status.animationResumed': 'Animation resumed.',
         'nav.label': 'Main navigation',
@@ -159,6 +163,10 @@ const translations = {
         'nav.quote': 'Request a quote',
         'nav.team': 'Team',
         'nav.contact': 'Contact',
+        'media.title': 'TourismEasy: tourism metaverse',
+        'media.description': 'See the progress of TourismEasy, a tourism metaverse project by Aetherium VR Labs.',
+        'media.videoLabel': 'Video showing progress on the TourismEasy metaverse',
+        'media.videoFallback': 'Your browser cannot play this video.',
         'hero.badge': 'Pioneers in Immersive Technology',
         'hero.title': 'Limitless innovation, experiences beyond reality.',
         'hero.description': 'We develop virtual ecosystems, interactive simulators, and immersive artificial intelligence with a strong business impact.',
@@ -366,7 +374,7 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
     function setMenuOpen(open, restoreFocus) {
         menu.hidden = !open;
         toggle.setAttribute('aria-expanded', String(open));
-        if (open) close.focus();
+        if (open) menu.focus();
         else if (restoreFocus) toggle.focus();
     }
 
@@ -497,6 +505,7 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
 
     document.addEventListener('pointerover', (event) => {
         if (!hoverReading || !speechAvailable) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         const text = getHoverText(event.target);
         if (!text || text === lastHoverText) return;
         lastHoverText = text;
@@ -509,12 +518,6 @@ export function initializeAccessibility(vrScene, onLanguageChange) {
         if (event.target.closest('h1, h2, h3, h4, p, li, a, button, label, td, th, blockquote, span') && !event.target.contains(event.relatedTarget)) {
             lastHoverText = '';
         }
-    });
-
-    document.addEventListener('focusin', (event) => {
-        if (!hoverReading || !speechAvailable) return;
-        const text = getHoverText(event.target);
-        if (text) speakText(text);
     });
 
     motionButton.addEventListener('click', () => {
